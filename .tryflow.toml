@@ -1,7 +1,7 @@
 # bm のクライアント(試験だけ。本番は今どおり bm-autodeploy)
 stable = "tested"        # 係が進めて push する(master は bm-autodeploy のもの)
-setup = "npm ci --prefer-offline --no-audit --no-fund"
+setup = "corepack yarn install --frozen-lockfile"   # bm-autodeploy と同じ
 quick = "node_modules/.bin/vitest run"            # 4秒
-full = "npm ci --prefer-offline --no-audit --no-fund && npm run build && node_modules/.bin/vitest run"   # bm-autodeploy と同じ関門
+full = "corepack yarn install --frozen-lockfile && corepack yarn build && corepack yarn vitest run"   # bm-autodeploy と同じ関門   # bm-autodeploy と同じ関門
 quiet = "10m"
 memory = "6G"
