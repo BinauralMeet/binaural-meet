@@ -58,6 +58,8 @@ export const enTranslate = {
   ttSttHidden: 'Subtitles hidden (click to show)',
   ttSttHiddenOthersOn: 'Subtitles hidden (still transcribing: someone else has them on)',
   sttUnavailable: 'Subtitles unavailable: {{reason}}',
+  ttSttHiddenLogged: 'Subtitles hidden (still transcribing: meetings in this room are written down)',
+  transcriptLogNotice: '● This meeting is transcribed and a summary is kept on record (nothing is transcribed while you are muted)',
   sttSpeakLang: 'Language I speak',
   sttShowLang: 'Show subtitles in',
   sttLangAuto: 'Detect automatically',

@@ -11,6 +11,7 @@ import participants from '@stores/participants/Participants'
 import settings from '@stores/room/Settings'
 import transcript from '@stores/room/Transcript'
 import {anyoneWantsSubtitles} from './SttLogic'
+import roomInfo, {isTranscriptLogged} from '@stores/room/RoomInfo'
 
 class SttClient{
   private disposers: IReactionDisposer[] = []
@@ -71,7 +72,8 @@ class SttClient{
   //  Reading `participants.remote` inside the autorun is what makes a remote turning their
   //  subtitles on (or leaving the room) start/stop our own transcription.
   private get wantedByAnyone(){
-    return anyoneWantsSubtitles(settings.showSubtitles, Array.from(participants.remote.values()))
+    return anyoneWantsSubtitles(settings.showSubtitles, Array.from(participants.remote.values()),
+      isTranscriptLogged(roomInfo.roomProps))
   }
 
   @action private onStarted(error: string|undefined){

@@ -6,6 +6,7 @@
 //  separate room switch next to the display one, which made the ordinary case ("I want
 //  subtitles") two steps and left a state -- room on, nobody looking -- that transcribed for no
 //  reader.
-export function anyoneWantsSubtitles(mine: boolean, remotes: {sttOn: boolean}[]): boolean{
-  return mine || remotes.some(r => r.sttOn)
+//  A room whose meetings are logged (`transcript-log`) is transcribed whoever is reading.
+export function anyoneWantsSubtitles(mine: boolean, remotes: {sttOn: boolean}[], roomLogged = false): boolean{
+  return roomLogged || mine || remotes.some(r => r.sttOn)
 }

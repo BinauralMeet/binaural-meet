@@ -15,6 +15,7 @@ import {Observer} from 'mobx-react-lite'
 import React from 'react'
 import participants from '@stores/participants/Participants'
 import {settings} from '@stores/'
+import roomInfo, {isTranscriptLogged} from '@stores/room/RoomInfo'
 
 //  Kept short on purpose: these are the languages the recognizer and the translator are actually
 //  expected to handle here. 'auto' lets the recognizer decide; '' means "show me the original".
@@ -34,11 +35,12 @@ export const SttButton: React.FC<SttButtonProps> = (props) => {
     const showing = settings.showSubtitles
     //  Somebody else's subtitles being on means my voice is being transcribed even while I am
     //  not reading any. That is worth saying out loud rather than leaving the button looking off.
-    const roomOn = anyoneWantsSubtitles(showing, Array.from(participants.remote.values()))
+    const logged = isTranscriptLogged(roomInfo.roomProps)
+    const roomOn = anyoneWantsSubtitles(showing, Array.from(participants.remote.values()), logged)
     const error = sttClient.lastError
     const title = error ? t('sttUnavailable', {reason: error})
       : showing ? t('ttSttShown')
-        : roomOn ? t('ttSttHiddenOthersOn') : t('ttSttHidden')
+        : logged ? t('ttSttHiddenLogged') : roomOn ? t('ttSttHiddenOthersOn') : t('ttSttHidden')
 
     return <>
       <FabWithTooltip size={props.size} color={showing ? 'secondary' : 'primary'}

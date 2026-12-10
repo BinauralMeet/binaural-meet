@@ -62,6 +62,8 @@ export const jaTranslate = {
   ttSttHidden: '字幕は非表示 (クリックで表示)',
   ttSttHiddenOthersOn: '字幕は非表示 (他の参加者が使用中なので音声認識は動作中)',
   sttUnavailable: '字幕を利用できません: {{reason}}',
+  ttSttHiddenLogged: '字幕は非表示 (この部屋の会議は書き起こして記録するので音声認識は動作中)',
+  transcriptLogNotice: '● この会議は書き起こされ、要約が記録に残ります (ミュート中は書き起こしません)',
   sttSpeakLang: '話す言語',
   sttShowLang: '字幕の言語',
   sttLangAuto: '自動判定',

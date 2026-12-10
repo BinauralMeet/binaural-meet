@@ -11,4 +11,7 @@ describe('anyoneWantsSubtitles', () => {
   it('is on when only I am showing them, so a lone participant still gets subtitles', () => {
     expect(anyoneWantsSubtitles(true, [])).toBe(true)
   })
+  it('is always on in a room whose meetings are logged', () => {
+    expect(anyoneWantsSubtitles(false, [{sttOn: false}], true)).toBe(true)
+  })
 })

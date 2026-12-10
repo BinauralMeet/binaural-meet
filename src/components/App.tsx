@@ -11,6 +11,7 @@ import {Footer} from './footer/Footer'
 import {LeftBar} from './leftBar/LeftBar'
 import {MainScreen} from './map/MainScreen'
 import {Map} from './map/map'
+import {TranscriptNotice} from './TranscriptNotice'
 import {styleCommon, styleForSplit} from './utils/styles'
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
@@ -57,6 +58,7 @@ export const App: React.FC<{}> = () => {
               <Map transparent={contentTrackStore.mainScreenStream !== undefined || DEBUG_VIDEO} />
             }</Observer>
             <Footer height={(isSmartphone() && isPortrait()) ? 100 : undefined} />
+            <TranscriptNotice />
           </>
         </SplitPane>
       </GoogleOAuthProvider>

@@ -4,7 +4,13 @@ import {action, makeObservable, observable} from 'mobx'
 //  The only room-property names ROOM_PROP messages currently carry and that this class reacts to.
 //  ROOM_PROP itself stays an open [name, value] tuple (see DataConnection.ts/DataSync.ts) -- this
 //  type only constrains the known/reactive subset handled by onUpdateProp's switch below.
-export type RoomPropertyName = 'backgroundFill' | 'backgroundColor'
+export type RoomPropertyName = 'backgroundFill' | 'backgroundColor' | 'transcriptLog'
+
+//  Set only by the server, for rooms whose meetings are written down (bm workspace doc
+//  `transcript-log`): everybody is transcribed and the screen says so.
+export function isTranscriptLogged(props: Map<string, string>){
+  return props.get('transcriptLog') === '1'
+}
 
 export class RoomInfo{
   defaultBackgroundFill = [0xDF, 0xDB, 0xE5]
